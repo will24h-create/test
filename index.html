@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IB PYP 교육과정 이해하기</title>
+    <!-- Tailwind CSS CDN 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inter 폰트 대신, 한글 가독성을 위해 시스템 기본 폰트와 산세리프 계열을 사용합니다. */
+        :root {
+            --color-primary: #1E3A8A; /* Dark Blue */
+            --color-secondary: #3B82F6; /* Blue */
+            --color-accent: #10B981; /* Emerald Green */
+            --color-bg: #F9FAFB; /* Light Gray Background */
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+            background-color: var(--color-bg);
+            line-height: 1.6;
+        }
+        .text-primary { color: var(--color-primary); }
+        .bg-primary { background-color: var(--color-primary); }
+        .bg-secondary { background-color: var(--color-secondary); }
+        .bg-accent { background-color: var(--color-accent); }
+        .border-accent { border-color: var(--color-accent); }
+        
+        .shadow-custom {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 모달 스타일 */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-out;
+        }
+        .modal-open .modal-content {
+            transform: scale(1);
+        }
+        
+    </style>
+</head>
+<body class="antialiased text-gray-800">
+
+    <!-- 헤더 섹션 -->
+    <header class="bg-primary text-white py-6 shadow-custom">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-center">
+                IB PYP 핵심 개념 안내서 (확장판)
+            </h1>
+            <p class="mt-2 text-center text-lg sm:text-xl font-light">
+                IB 교육과정을 처음 접하는 분들을 위한 필수 용어 해설과 PYP 구조 이해
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-8 sm:py-12 px-4 sm:px-6 lg:px-8">
+        
+        <!-- PYP 소개 -->
+        <section class="mb-12 p-6 bg-white rounded-xl shadow-lg border-t-4 border-secondary">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4 text-primary">IB PYP란 무엇인가요?</h2>
+            <p class="text-lg">
+                IB PYP (Primary Years Programme, 초등학교 프로그램)는 3세부터 12세까지의 학습자를 대상으로 하는 국제적인 교육과정입니다. 지식 습득을 넘어, 학습자가 주도적으로 탐구하고, 질문하며, 스스로 생각하는 능력을 기르는 데 중점을 둡니다. 이는 평생 학습자로 성장할 수 있는 토대를 마련해 줍니다.
+            </p>
+        </section>
+
+        <h2 class="text-3xl font-bold mb-6 text-primary border-b-2 pb-2">IB PYP 핵심 용어 상세 해설</h2>
+
+        <!-- 핵심 용어 카드 섹션 (8개 항목) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            
+            <!-- UOI 카드 -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-accent">
+                <div class="text-3xl mb-3 text-accent">💡</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">1. UOI (탐구 단위)</h3>
+                <p class="text-sm text-gray-600">
+                    (Units of Inquiry) PYP 교육과정의 중심 모듈입니다. 범교과적 주제를 중심으로 교과 지식을 통합하여 깊이 있게 탐구하는 학습 활동을 설계합니다.
+                </p>
+            </div>
+
+            <!-- 초학문적 주제 카드 (클릭 가능, 설명 추가) -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-l-4 border-primary cursor-pointer" onclick="openModal('themes', '초학문적 주제 (Transdisciplinary Themes)')">
+                <div class="text-3xl mb-3 text-primary">🌐</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">2. 초학문적 주제</h3>
+                <p class="text-sm text-gray-600">
+                    (Transdisciplinary Theme) 전 세계 인간의 공통된 관심사를 다루는 6가지 주제입니다. 모든 탐구 단위(UOI)의 기반이 되며, 학습을 맥락화하는 데 사용됩니다.
+                </p>
+                <p class="text-sm text-gray-600 font-semibold text-center mt-3 p-1 bg-gray-100 rounded-lg">
+                    클릭하여 6가지 주제 보기
+                </p>
+            </div>
+
+            <!-- 중심 아이디어 카드 -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-secondary">
+                <div class="text-3xl mb-3 text-secondary">🎯</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">3. 중심 아이디어</h3>
+                <p class="text-sm text-gray-600">
+                    (Central Idea) 각 UOI가 궁극적으로 탐구하게 될, 보편적인 아이디어를 담은 간결하고 강력한 진술문입니다. 학습의 목적과 방향을 제시합니다.
+                </p>
+            </div>
+            
+            <!-- LOI (탐구 주제) 카드 -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-accent">
+                <div class="text-3xl mb-3 text-accent">🗺️</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">4. LOI (탐구 주제)</h3>
+                <p class="text-sm text-gray-600">
+                    (Lines of Inquiry) 중심 아이디어를 세부적으로 탐구하기 위한 2~4개의 핵심 질문이나 주제들입니다. 탐구 과정의 단계별 길잡이 역할을 합니다.
+                </p>
+            </div>
+
+            <!-- 핵심 개념 카드 (클릭 가능, 설명 추가) -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-l-4 border-primary cursor-pointer" onclick="openModal('concepts', '핵심 개념 (Key Concepts)')">
+                <div class="text-3xl mb-3 text-primary">🔑</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">5. 핵심 개념</h3>
+                <p class="text-sm text-gray-600">
+                    (Key Concept) '형태, 기능, 변화, 연관성' 등 보편적인 지식의 틀을 제공하는 8가지 개념입니다. 학습자가 지식을 더 깊게 성찰하도록 돕습니다.
+                </p>
+                <p class="text-sm text-gray-600 font-semibold text-center mt-3 p-1 bg-gray-100 rounded-lg">
+                    클릭하여 8가지 개념 보기
+                </p>
+            </div>
+
+            <!-- 관련 개념 카드 -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-xl transition duration-300 border-l-4 border-secondary">
+                <div class="text-3xl mb-3 text-secondary">✨</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">6. 관련 개념</h3>
+                <p class="text-sm text-gray-600">
+                    (Related Concepts) 특정 교과 영역이나 탐구 주제와 관련된 개념입니다. 핵심 개념과 결합되어 맥락적인 이해를 이끌어냅니다.
+                </p>
+            </div>
+
+            <!-- 학습자상 카드 (클릭 가능, 설명 추가) -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-l-4 border-accent cursor-pointer" onclick="openModal('learnerProfile', 'IB 학습자상 (Learner Profile)')">
+                <div class="text-3xl mb-3 text-accent">🧑‍🎓</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">7. IB 학습자상</h3>
+                <p class="text-sm text-gray-600">
+                    (Learner Profile) IB가 추구하는 이상적인 학습자의 모습이자, 모든 IB 학생이 함양해야 할 10가지 인지적 및 정서적 자질을 정의합니다.
+                </p>
+                <p class="text-sm text-gray-600 font-semibold text-center mt-3 p-1 bg-gray-100 rounded-lg">
+                    클릭하여 10가지 자질 보기
+                </p>
+            </div>
+            
+            <!-- ATL 카드 (클릭 가능, 설명 추가) -->
+            <div class="p-5 bg-white rounded-xl shadow-lg hover:shadow-2xl transition duration-300 border-l-4 border-primary cursor-pointer" onclick="openModal('atl', 'ATL (Approaches to Learning)')">
+                <div class="text-3xl mb-3 text-primary">🛠️</div>
+                <h3 class="text-lg font-bold mb-2 text-primary">8. ATL</h3>
+                <p class="text-sm text-gray-600">
+                    (Approaches to Learning) '어떻게 배울 것인가'에 초점을 맞춘 5가지 핵심 학습 기술(사고, 연구, 소통, 사회, 자기 관리 기술)입니다. 평생 학습자로 성장하기 위한 도구입니다.
+                </p>
+                <p class="text-sm text-gray-600 font-semibold text-center mt-3 p-1 bg-gray-100 rounded-lg">
+                    클릭하여 5가지 기술 보기
+                </p>
+            </div>
+
+        </div> <!-- 핵심 용어 카드 끝 -->
+
+        <!-- IB 교육의 중심 철학 (기존 유지) -->
+        <section class="mt-12 p-6 sm:p-8 bg-secondary text-white rounded-xl shadow-lg">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4">IB 교육의 궁극적인 목표</h2>
+            <p class="text-lg font-light">
+                IB PYP는 지식 암기를 넘어, 개념적 이해(Conceptual Understanding)와 실천(Action)을 강조합니다. 즉, 학습자가 배운 것을 실제 세상의 문제 해결에 적용하고 긍정적인 변화를 만들어내는 주체로 성장하도록 돕는 교육 철학입니다.
+            </p>
+            <div class="mt-4 flex flex-col sm:flex-row items-center justify-start space-y-4 sm:space-y-0 sm:space-x-4">
+                <span class="inline-block py-2 px-4 bg-white text-secondary font-bold rounded-full text-sm">개념적 이해</span>
+                <span class="inline-block py-2 px-4 bg-white text-secondary font-bold rounded-full text-sm">범교과적 탐구</span>
+                <span class="inline-block py-2 px-4 bg-white text-secondary font-bold rounded-full text-sm">긍정적인 실천</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-100 py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm text-gray-500">
+            <p>&copy; 2024 IB PYP 연구회. 본 자료는 IB 교육과정의 이해를 돕기 위해 제작되었습니다.</p>
+        </div>
+    </footer>
+
+    <!-- 상세 설명 모달 -->
+    <div id="detailModal" class="modal-overlay hidden">
+        <div class="modal-content w-full sm:max-w-lg lg:max-w-2xl">
+            <h2 id="modalTitle" class="text-2xl font-bold mb-4 border-b pb-2 text-primary"></h2>
+            <ul id="modalList" class="space-y-3">
+                <!-- 동적으로 채워질 부분 -->
+            </ul>
+            <button onclick="closeModal()" class="mt-6 w-full bg-secondary hover:bg-primary text-white font-bold py-2 px-4 rounded-lg transition duration-300">
+                닫기
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        // 상세 데이터 정의
+        const pypData = {
+            themes: [
+                { en: "Who We Are", ko: "우리는 누구인가" },
+                { en: "Where We Are in Place and Time", ko: "우리는 시간과 공간 속에서 어디에 있는가" },
+                { en: "How We Express Ourselves", ko: "우리는 자신을 어떻게 표현하는가" },
+                { en: "How the World Works", ko: "세계는 어떻게 돌아가는가" },
+                { en: "How We Organize Ourselves", ko: "우리는 스스로를 어떻게 조직하는가" },
+                { en: "Sharing the Planet", ko: "지구촌 함께 나누기" }
+            ],
+            concepts: [
+                { en: "Form", ko: "형태" },
+                { en: "Function", ko: "기능" },
+                { en: "Causation", ko: "원인" },
+                { en: "Change", ko: "변화" },
+                { en: "Connection", ko: "연관성" },
+                { en: "Perspective", ko: "관점" },
+                { en: "Responsibility", ko: "책임" },
+                { en: "Reflection", ko: "성찰" }
+            ],
+            learnerProfile: [
+                { en: "Inquirers", ko: "지식탐구자" },
+                { en: "Knowledgeable", ko: "지식이 풍부한 사람" },
+                { en: "Thinkers", ko: "사고하는 사람" },
+                { en: "Communicators", ko: "소통하는 사람" },
+                { en: "Principled", ko: "원칙을 지키는 사람" },
+                { en: "Open-minded", ko: "열린 마음을 가진 사람" },
+                { en: "Caring", ko: "배려하는 사람" },
+                { en: "Risk-takers (Courageous)", ko: "용기 있는 사람" },
+                { en: "Balanced", ko: "균형 잡힌 사람" },
+                { en: "Reflective", ko: "성찰하는 사람" }
+            ],
+            atl: [
+                { en: "Thinking Skills", ko: "사고 기술" },
+                { en: "Research Skills", ko: "연구 기술" },
+                { en: "Communication Skills", ko: "소통 기술" },
+                { en: "Social Skills", ko: "사회 기술" },
+                { en: "Self-management Skills", ko: "자기 관리 기술" }
+            ]
+        };
+
+        // Modal Logic
+        const modal = document.getElementById('detailModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalList = document.getElementById('modalList');
+
+        function openModal(dataType, title) {
+            const data = pypData[dataType];
+            if (!data) return;
+
+            modalTitle.textContent = title;
+            modalList.innerHTML = ''; 
+
+            data.forEach((item, index) => {
+                const listItem = document.createElement('li');
+                listItem.className = 'p-3 rounded-lg border border-gray-200 bg-gray-50';
+                listItem.innerHTML = `
+                    <p class="text-lg font-semibold text-gray-700">${index + 1}. ${item.ko}</p>
+                    <p class="text-sm text-gray-500 font-mono mt-1 pl-4">(${item.en})</p>
+                `;
+                modalList.appendChild(listItem);
+            });
+
+            modal.classList.remove('hidden');
+            document.body.classList.add('modal-open'); 
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+        }
+
+        // 모달 외부 클릭 시 닫기
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+    </script>
+    
+</body>
+</html>
